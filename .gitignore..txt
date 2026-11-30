@@ -1,0 +1,12 @@
+# Private configuration
+/includes/config.php
+
+# Logs
+*.log
+
+# Environment secrets
+.env
+.env.*
+
+# Local database exports
+*.sql.bak
