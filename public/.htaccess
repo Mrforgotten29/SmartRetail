@@ -1,0 +1,49 @@
+# public/.htaccess
+
+##########################
+# 1. DIRECTORY SETTINGS
+##########################
+
+# Disable directory browsing
+Options -Indexes
+
+# Use index.php as the default page
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the request is exactly "/", serve index.php
+    RewriteRule ^$ index.php [L]
+
+    # Deny direct access to includes folder
+    RewriteRule ^includes/ - [F,NC,L]
+</IfModule>
+
+##############################
+# 2. CHARACTER SET & MIME
+##############################
+
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .php .html .css .js .json .xml .txt .svg
+</IfModule>
+
+################################
+# 3. SECURITY HEADERS
+################################
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+#########################################
+# 4. PROTECT SENSITIVE FILES & FOLDERS
+#########################################
+
+<FilesMatch "^(?:\.htaccess|config\.php|helpers\.php|.*\.sql|.*\.env)$">
+    Require all denied
+</FilesMatch>
